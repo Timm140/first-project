@@ -1,4 +1,19 @@
-tasks = []
+class TaskManager:
+    def init(self):
+        self.tasks = []
+
+    def add_task(self):
+        task = input("Enter task: ")
+        self.tasks.append(task)
+        print("Task added!")
+
+    def show_tasks(self):
+        print("\nYour Tasks:")
+        for i, t in enumerate(self.tasks):
+            print(f"{i+1}. {t}")
+
+
+manager = TaskManager()
 
 while True:
     print("\n--- Task Manager ---")
@@ -9,18 +24,14 @@ while True:
     choice = input("Choose: ")
 
     if choice == "1":
-        task = input("Enter task: ")
-        tasks.append(task)
-        print("Task added!")
+        manager.add_task()
 
     elif choice == "2":
-        print("\nYour Tasks:")
-        for i, t in enumerate(tasks):
-            print(f"{i+1}. {t}")
+        manager.show_tasks()
 
     elif choice == "3":
         print("Goodbye!")
         break
 
     else:
-        print("Invalid choice!") 
+        print("Invalid choice!")
